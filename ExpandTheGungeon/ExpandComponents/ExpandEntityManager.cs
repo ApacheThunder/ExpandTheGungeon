@@ -13,6 +13,8 @@ namespace ExpandTheGungeon.ExpandComponents {
             Configured = false;
             IsOnBackRoomsFloor = false;
             MaxPlayerAwayTime = 20;
+            TimeBeforeSpeedIncrease = 240;
+            SpeedIncreaseFrequency = 10;
             EntitySize = new IntVector2(2, 2);
             AIAnimatorSpawnClip = "spawn";
             AIAnimatorDeSpawnClip = "despawn";
@@ -24,6 +26,8 @@ namespace ExpandTheGungeon.ExpandComponents {
             m_ScreemStarted = false;
             m_PlayerEaten = false;
             m_PlayerAwayTime = 0;
+            m_ActiveTime = 0;
+            m_SpeedUpdateTimer = 10;
         }
 
         [NonSerialized]
@@ -42,6 +46,10 @@ namespace ExpandTheGungeon.ExpandComponents {
         public string EntityPlayScreemEvent;
         [SerializeField]
         public string EntityStopScreemEvent;
+        [SerializeField]
+        public float TimeBeforeSpeedIncrease;
+        [SerializeField]
+        public float SpeedIncreaseFrequency;
 
         [NonSerialized]
         private bool m_SettingsApplied;
@@ -53,6 +61,10 @@ namespace ExpandTheGungeon.ExpandComponents {
         private bool m_PlayerEaten;
         [NonSerialized]
         private float m_PlayerAwayTime;
+        [NonSerialized]
+        private float m_ActiveTime;
+        [NonSerialized]
+        private float m_SpeedUpdateTimer;
 
         [NonSerialized]
         private PlayerController m_Player;
@@ -92,6 +104,19 @@ namespace ExpandTheGungeon.ExpandComponents {
                 if (!GameManager.Instance) return;
                 if (!m_Player) m_Player = GameManager.Instance.PrimaryPlayer;
                 if (!m_Player) return;
+                if (TimeBeforeSpeedIncrease > 0) {
+                    if (m_ActiveTime > TimeBeforeSpeedIncrease && aiActor.MovementSpeed < 100) {
+                        if (m_SpeedUpdateTimer <= 0) {
+                            m_SpeedUpdateTimer = SpeedIncreaseFrequency;
+                            aiActor.MovementSpeed += 1;
+                        } else {
+                            m_SpeedUpdateTimer -= BraveTime.DeltaTime;
+                        }
+                    } else {
+                        m_ActiveTime += BraveTime.DeltaTime;
+                    }
+                }
+                
                 m_CurrentRoom = transform.position.GetAbsoluteRoom();
                 // if (m_CurrentRoom != null && m_Player.CurrentRoom != null && m_CurrentRoom != m_Player.CurrentRoom) {
                 if (m_CurrentRoom != null && m_Player.CurrentRoom != null && !GameManager.Instance.IsAnyPlayerInRoom(m_CurrentRoom)) {

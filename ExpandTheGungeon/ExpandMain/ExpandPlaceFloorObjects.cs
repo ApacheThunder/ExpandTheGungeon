@@ -568,9 +568,9 @@ namespace ExpandTheGungeon.ExpandMain {
             }
             if (levelOverrideState == GameManager.LevelOverrideState.END_TIMES) { return; }
             
-            float SpawnChance = 0.025f;
+            float SpawnChance = 0.04f;
 
-            if (wallMimicCount != 0)SpawnChance = 0.075f;
+            if (wallMimicCount != 0)SpawnChance = 0.052f;
 
             if (UnityEngine.Random.value > SpawnChance)return;
 

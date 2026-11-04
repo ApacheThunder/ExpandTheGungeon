@@ -345,17 +345,18 @@ namespace ExpandTheGungeon.ExpandComponents {
                             if (m_ParentEnemy.HasShadow && m_ParentEnemy.ShadowObject) {
                                 m_ParentEnemy.ShadowObject.GetComponent<tk2dSprite>().renderer.enabled = true;
                             }
-                            if (m_ParentEnemy.aiShooter) { m_ParentEnemy.aiShooter.ToggleGunAndHandRenderers(true, "ParaDrop"); }
+                            if (m_ParentEnemy.aiShooter)m_ParentEnemy.aiShooter.ToggleGunAndHandRenderers(true, "ParaDrop");
                             if (!IsToadie) {
-                                m_ParentEnemy.behaviorSpeculator.enabled = true;
+                                if (m_ParentEnemy.behaviorSpeculator)m_ParentEnemy.behaviorSpeculator.enabled = true;
                                 m_ParentEnemy.HasBeenEngaged = true;
-                                m_ParentEnemy.behaviorSpeculator.PostAwakenDelay = 0;
+                                if (m_ParentEnemy.behaviorSpeculator)m_ParentEnemy.behaviorSpeculator.PostAwakenDelay = 0;
                             }
-                            m_ParentEnemy.behaviorSpeculator.RemoveDelayOnReinforce = true;
-                            if (m_ParentEnemy.transform.position.GetAbsoluteRoom() == null | (GameManager.HasInstance && GameManager.Instance.PrimaryPlayer && GameManager.Instance.PrimaryPlayer.CurrentRoom != null && m_ParentEnemy.transform.position.GetAbsoluteRoom() != GameManager.Instance.PrimaryPlayer.CurrentRoom)) {
+                            if (m_ParentEnemy.behaviorSpeculator)m_ParentEnemy.behaviorSpeculator.RemoveDelayOnReinforce = true;
+                            if (m_ParentEnemy.transform.position.GetAbsoluteRoom() == null | (GameManager.HasInstance && GameManager.Instance.PrimaryPlayer && GameManager.Instance.PrimaryPlayer.transform.position.GetAbsoluteRoom() != null && m_ParentEnemy.transform.position.GetAbsoluteRoom() != GameManager.Instance.PrimaryPlayer.transform.position.GetAbsoluteRoom())) {
                                 m_ParentEnemy.EraseFromExistence(true);
                                 Destroy(m_Anchor.gameObject);
-                                Destroy(this);
+                                Destroy(gameObject);
+                                return;
                             }
                         }
                         if (healthHaver) {
